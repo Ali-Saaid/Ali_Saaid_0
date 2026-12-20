@@ -1,49 +1,238 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Ali Saaid</title>
-    <style>
-      :root {
-        color-scheme: dark;
-        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      }
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لنعمل على تطوير أعمالك… وليس فقط إدارة عملياتك</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #0c0d10;
+      --bg-card: #14161b;
+      --bg-card-hover: #1a1d24;
+      --gold: #f5b921;
+      --gold-soft: rgba(245, 185, 33, 0.14);
+      --gold-border: rgba(245, 185, 33, 0.35);
+      --text-main: #f3f4f6;
+      --text-muted: #b4bac5;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Cairo", system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.85;
+      background-image:
+        radial-gradient(circle at 85% 5%, rgba(245, 185, 33, 0.08), transparent 35%),
+        radial-gradient(circle at 10% 45%, rgba(245, 185, 33, 0.05), transparent 40%);
+    }
+    .container { width: min(1040px, 92%); margin: 0 auto; padding: 28px 0 64px; }
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      flex-wrap: wrap; padding: 12px 18px; background: rgba(20, 22, 27, 0.85);
+      border: 1px solid var(--border-subtle); border-radius: 14px; backdrop-filter: blur(8px);
+      margin-bottom: 36px; position: sticky; top: 14px; z-index: 100;
+    }
+    .brand-badge { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 0.95rem; color: var(--gold); }
+    .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 12px var(--gold); }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      appearance: none; border: 1px solid var(--gold-border); background: var(--gold-soft); color: var(--gold);
+      font-family: inherit; font-size: 0.88rem; font-weight: 700; padding: 8px 16px;
+      border-radius: 10px; cursor: pointer; transition: all 0.2s ease;
+    }
+    .btn:hover { background: var(--gold); color: #0c0d10; }
+    .btn-secondary { border-color: var(--border-subtle); background: rgba(255,255,255,0.04); color: var(--text-main); }
+    .btn-secondary:hover { background: rgba(255,255,255,0.12); color: #fff; }
+    .hero {
+      background: linear-gradient(145deg, #16181f 0%, #101115 100%);
+      border: 1px solid var(--gold-border); border-radius: 22px; padding: 44px 36px;
+      margin-bottom: 36px; position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: ""; position: absolute; top: 0; right: 0; width: 100%; height: 4px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+    .hero-tag {
+      display: inline-block; background: var(--gold-soft); color: var(--gold);
+      border: 1px solid var(--gold-border); padding: 5px 14px; border-radius: 999px;
+      font-size: 0.9rem; font-weight: 700; margin-bottom: 18px;
+    }
+    .hero h1 { font-size: clamp(1.75rem, 3.8vw, 2.55rem); font-weight: 800; line-height: 1.4; margin-bottom: 18px; color: #fff; }
+    .hero h1 span { color: var(--gold); }
+    .hero p { color: var(--text-muted); font-size: 1.06rem; max-width: 820px; margin-bottom: 14px; }
+    .hero p:last-child { margin-bottom: 0; color: var(--text-main); }
+    .section {
+      background: var(--bg-card); border: 1px solid var(--border-subtle);
+      border-radius: 20px; padding: 34px 30px; margin-bottom: 28px;
+    }
+    .section-header { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+    .section-num {
+      display: inline-flex; align-items: center; justify-content: center; min-width: 40px; height: 40px;
+      border-radius: 12px; background: var(--gold-soft); border: 1px solid var(--gold-border);
+      color: var(--gold); font-weight: 800; font-size: 1.05rem;
+    }
+    .section h2 { font-size: clamp(1.25rem, 2.5vw, 1.6rem); font-weight: 800; color: #fff; }
+    .section-intro { color: var(--text-muted); margin-bottom: 22px; font-size: 1.02rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 12px; }
+    .card {
+      background: rgba(255,255,255,0.025); border: 1px solid var(--border-subtle);
+      border-radius: 14px; padding: 20px; transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    .card:hover { transform: translateY(-2px); border-color: var(--gold-border); background: var(--bg-card-hover); }
+    .card h3 { color: var(--gold); font-size: 1.06rem; font-weight: 700; margin-bottom: 8px; }
+    .card p { color: var(--text-muted); font-size: 0.96rem; }
+    .clean-list { list-style: none; display: grid; gap: 10px; margin-top: 10px; }
+    .clean-list li { position: relative; padding-right: 22px; color: var(--text-muted); font-size: 0.97rem; }
+    .clean-list li::before { content: "◆"; position: absolute; right: 0; top: 0; color: var(--gold); font-size: 0.85rem; }
+    .callout {
+      margin-top: 22px; padding: 16px 20px; background: var(--gold-soft);
+      border-right: 4px solid var(--gold); border-radius: 10px; color: #fff6d9; font-weight: 600; font-size: 0.99rem;
+    }
+    .closing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+    .closing-card {
+      background: linear-gradient(160deg, #171920 0%, #111318 100%);
+      border: 1px solid var(--gold-border); border-radius: 20px; padding: 30px;
+    }
+    .closing-card h2 { color: var(--gold); font-size: 1.35rem; margin-bottom: 14px; }
+    .closing-card p { color: var(--text-muted); margin-bottom: 12px; font-size: 1rem; }
+    .closing-card p:last-child { margin-bottom: 0; color: var(--text-main); font-weight: 600; }
+    footer { text-align: center; margin-top: 40px; color: #7c8391; font-size: 0.88rem; }
+    .toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
+      background: var(--gold); color: #0c0d10; font-weight: 700; padding: 10px 22px;
+      border-radius: 999px; opacity: 0; pointer-events: none; transition: all 0.25s ease; z-index: 200;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    @media print {
+      body { background: #fff !important; color: #111 !important; }
+      .topbar, .toast { display: none !important; }
+      .container { width: 100%; padding: 0; }
+      .hero, .section, .card, .closing-card { background: #fff !important; border: 1px solid #d4d4d8 !important; color: #111 !important; box-shadow: none !important; break-inside: avoid; }
+      .hero h1, .section h2 { color: #111 !important; }
+      .hero h1 span, .card h3, .closing-card h2, .brand-badge { color: #b45309 !important; }
+      .hero p, .section-intro, .card p, .clean-list li, .closing-card p { color: #333 !important; }
+      .callout { background: #fef3c7 !important; border-right-color: #b45309 !important; color: #111 !important; }
+    }
+    @media (max-width: 640px) {
+      .hero { padding: 28px 20px; }
+      .section { padding: 24px 18px; }
+      .closing-card { padding: 22px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="topbar" aria-label="أدوات العرض">
+      <div class="brand-badge"><span class="brand-dot"></span><span>شراكة تقنية وأفكار جديدة لنمو نشاطك</span></div>
+      <div class="actions">
+        <button class="btn" onclick="window.print()">طباعة / حفظ كـ PDF</button>
+        <button class="btn btn-secondary" onclick="copyText()">نسخ النص للمشاركة</button>
+      </div>
+    </nav>
 
-      * {
-        box-sizing: border-box;
-      }
+    <header class="hero">
+      <div class="hero-tag">شراكة تقنية وأفكار جديدة لنمو نشاطك</div>
+      <h1>لنعمل على تطوير أعمالك… <span>وليس فقط إدارة عملياتك</span></h1>
+      <p>في عالم الأعمال الرقمية، لم يعد النجاح مرتبطاً بتقديم الخدمة فقط، بل بمدى قدرتك على إدارة نشاطك بكفاءة، مواكبة تطلعات عملائك، وتقديم تجارب تجعلهم يعودون إليك باستمرار.</p>
+      <p>لديّ رؤية تتجاوز تطوير البرامج والبوتات التقليدية؛ أعمل على تحويل الأفكار إلى أدوات وخدمات عملية تساعد النشاط على التطور، وتمنحه فرصاً جديدة للنمو والانتشار وتحقيق الإيرادات.</p>
+    </header>
 
-      body {
-        min-height: 100vh;
-        margin: 0;
-        display: grid;
-        place-items: center;
-        background: #0b1020;
-        color: #f7f8ff;
-      }
+    <main id="proposal-content">
+      <section class="section">
+        <div class="section-header"><div class="section-num">1</div><h2>أولاً: اجعل عملك أكثر تنظيماً وذكاءً</h2></div>
+        <p class="section-intro">يمكن تطوير منظومة متكاملة تساعدك على إدارة نشاطك اليومي وتخفيف الاعتماد على الإجراءات اليدوية، من خلال:</p>
+        <div class="grid">
+          <article class="card"><h3>إدارة الطلبات</h3><p>استقبال طلبات العملاء وتنظيمها ومتابعتها عبر Telegram وFacebook.</p></article>
+          <article class="card"><h3>أتمتة العمليات المالية</h3><p>قراءة إشعارات التحويلات واستخراج بياناتها، والمساعدة في مطابقتها مع العمليات المسجلة.</p></article>
+          <article class="card"><h3>إدارة الموظفين</h3><p>تنظيم المناوبات والصلاحيات والعهد، وتوثيق عمليات التسليم والاستلام.</p></article>
+          <article class="card"><h3>الرقابة والجرد</h3><p>تسجيل الحركات المالية والتشغيلية، ومتابعة الأرصدة والسحوبات والفروقات.</p></article>
+          <article class="card"><h3>التقارير الذكية</h3><p>توفير صورة واضحة عن أداء النشاط والعمليات والموظفين.</p></article>
+          <article class="card"><h3>الذكاء الاصطناعي</h3><p>تحويل البيانات والعمليات المتراكمة إلى معلومات مفيدة تساعد في المتابعة واتخاذ القرار.</p></article>
+        </div>
+        <div class="callout">الهدف ليس إضافة تعقيدات جديدة، بل جعل العمل أسهل، والمعلومات أوضح، والأخطاء أقل.</div>
+      </section>
 
-      main {
-        width: min(680px, calc(100% - 40px));
-        text-align: center;
-      }
+      <section class="section">
+        <div class="section-header"><div class="section-num">2</div><h2>ثانياً: أفكار جديدة تفتح أمامك مصادر دخل وفرصاً إضافية</h2></div>
+        <p class="section-intro">لماذا يقتصر نشاطك على الخدمات التي يقدمها اليوم، بينما يمكن استثمار قاعدة عملائه ووسائل التواصل التي يمتلكها لتقديم تجارب وخدمات جديدة؟</p>
+        <p class="section-intro" style="margin-bottom:14px;color:var(--text-main);font-weight:600;">أستطيع العمل معك على ابتكار وتطوير مشاريع موازية، مثل:</p>
+        <div class="grid">
+          <article class="card">
+            <h3>منصة مسابقات وجوائز إلكترونية</h3>
+            <p>منصة خاصة تتيح للعملاء المشاركة في مسابقات وسحوبات منظمة، وشراء التذاكر عبر الموقع أو Telegram، مع تجربة مشاركة واضحة وسهلة، وآلية سحب موثوقة وشفافة.</p>
+          </article>
+          <article class="card">
+            <h3>برامج تفاعل ومكافآت للعملاء</h3>
+            <ul class="clean-list">
+              <li>قسائم مميزة وعروض خاصة.</li>
+              <li>جوائز ومكافآت للعملاء النشطين.</li>
+              <li>مسابقات دورية وتحديات تفاعلية.</li>
+              <li>برامج ولاء تشجع العملاء على الاستمرار والتفاعل.</li>
+            </ul>
+          </article>
+          <article class="card"><h3>خدمات ومنتجات رقمية إضافية</h3><p>توسيع نطاق الخدمات من خلال تقديم بطاقات الشحن، والاشتراكات الرقمية، والأكواد والقسائم، وغيرها من المنتجات التي يمكن دمجها ضمن قنوات البيع الحالية.</p></article>
+          <article class="card"><h3>بوتات وخدمات مستقلة ومتكاملة</h3><p>إنشاء بوتات متخصصة تعمل إلى جانب النشاط الأساسي، مثل بوت خدمة العملاء، وبوت العروض والتسويق، وبوت المسابقات، وبوت الخدمات الرقمية، بحيث يكون لكل منها دور واضح، مع إمكانية ربطها بمنظومة الإدارة.</p></article>
+        </div>
+      </section>
 
-      h1 {
-        margin: 0 0 12px;
-        font-size: clamp(2.5rem, 9vw, 5.5rem);
-      }
+      <section class="section">
+        <div class="section-header"><div class="section-num">3</div><h2>ثالثاً: التسويق والإبداع وتطوير تجربة العميل</h2></div>
+        <p class="section-intro" style="color:var(--gold);font-weight:700;margin-bottom:8px;">البرمجة وحدها لا تصنع مشروعاً ناجحاً.</p>
+        <p class="section-intro">أهتم أيضاً بابتكار أفكار تساعد النشاط على جذب العملاء وتحفيزهم على التفاعل، من خلال:</p>
+        <ul class="clean-list">
+          <li>ابتكار حملات إعلانية وترويجية غير تقليدية.</li>
+          <li>تصميم أفكار مسابقات وعروض مرتبطة بأهداف النشاط.</li>
+          <li>تطوير تجارب تفاعلية عبر Telegram والمنصات الاجتماعية.</li>
+          <li>اقتراح خدمات جديدة تتناسب مع طبيعة الجمهور.</li>
+          <li>تحويل المناسبات والعروض إلى فرص حقيقية لزيادة التفاعل والمبيعات.</li>
+        </ul>
+        <div class="callout">لا أتعامل مع التسويق باعتباره مجرد نشر إعلانات، بل باعتباره جزءاً من تطوير النشاط نفسه.</div>
+      </section>
 
-      p {
-        margin: 0;
-        color: #aab2d8;
-        font-size: clamp(1rem, 3vw, 1.25rem);
-      }
-    </style>
-  </head>
-  <body>
-    <main>
-      <h1>Ali Saaid</h1>
-      <p>مرحبًا بك في صفحة العرض الخاصة بي</p>
+      <div class="closing-grid">
+        <section class="closing-card">
+          <h2>كيف يمكن أن نعمل معاً؟</h2>
+          <p>لا أقدم قالباً جاهزاً أفرضه على كل نشاط، ولا أقتصر على تنفيذ قائمة من الطلبات البرمجية.</p>
+          <p>أفضّل أن تكون العلاقة قائمة على التعاون المستمر: تطوير ما يحتاجه العمل، واقتراح ما يمكن أن يطوره، وتنفيذ المشاريع الجديدة على مراحل، مع إمكانية البدء بخطوات عملية ثم التوسع وفق النتائج.</p>
+          <p>يمكن أن نبدأ بتحسين منظومة العمل الحالية، ثم ننتقل إلى مشاريع التوسع والخدمات الإضافية عندما تكون جاهزة.</p>
+        </section>
+        <section class="closing-card">
+          <h2>ما أطمح إليه</h2>
+          <p>أن أكون شريكك التقني والإبداعي في تطوير النشاط؛ أساعدك على تنظيم عملك، استثمار التقنيات الحديثة، ابتكار خدمات جديدة، وتحويل الفرص والأفكار إلى مشاريع قابلة للتنفيذ.</p>
+          <p>فالفكرة ليست أن نمتلك برنامجاً لإدارة العمل فحسب، بل أن نمتلك الأدوات والأفكار التي تساعد العمل على أن يكبر.</p>
+        </section>
+      </div>
     </main>
-  </body>
+
+    <footer><p>عرض شراكة تقنية وتطوير أعمال — جاهز للمشاركة</p></footer>
+  </div>
+
+  <div id="toast" class="toast">تم نسخ النص بنجاح</div>
+  <script>
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2400);
+    }
+    function copyText() {
+      const fullText = document.querySelector(".hero").innerText + "\n\n" + document.getElementById("proposal-content").innerText;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(fullText).then(() => showToast("تم نسخ النص بنجاح"));
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = fullText;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast("تم نسخ النص بنجاح");
+      }
+    }
+  </script>
+</body>
 </html>
